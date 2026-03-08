@@ -15,22 +15,39 @@ public class Main {
 		quantidade de pessoas com idade maior ou igual a 18 anos. Obrigatório o uso da
 		estrutura for.
 		*/
+		Scanner scan = new Scanner(System.in);
+		exercicio1(scan);
+		exercicio2(scan);
+		scan.close();
 	}
 	
-	public static void exercicio1() {
-		Scanner scan = new Scanner(System.in);
-		
-		// Eu poderia usar um método com 12 ifs, mas a vontade de usar hashes falou mais rápido
-		HashMap<Integer, String> monthMap = new HashMap<Integer, String>();
-		//monthMap.
+	public static void exercicio1(Scanner scan) {
+		MonthParser monthParser = new MonthParser(); 
 		
 		int num;
 		
 		do {
+			System.out.print("Digite o número de um mês: ");
 			num = scan.nextInt();
 			
-			
+			if (num > 0 && num <= 12) {
+				System.out.println(monthParser.monthNumberToName(num));
+			}
 		} while (num != 0);
+	}
+	
+	public static void exercicio2(Scanner scan) {
+		int qtdeMaiorIdade = 0;
+		
+		for (int i = 0; i < 10; ++i) {
+			System.out.print("Digite a idade da " + (i+1) + "ᵃ pessoa: ");
+			
+			if (scan.nextInt() >= 18) {
+				++qtdeMaiorIdade;
+			}
+		}
+		
+		System.out.println("Quantidade de pessoas maiores de idade: " + qtdeMaiorIdade);
 	}
 
 }
